@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MenuArte · Cartas Digitales QR y NFC para Hostelería</title>
+  <link rel="icon" type="image/png" href="logo1.png">
+  <meta name="description" content="Cartas digitales a medida con QR y NFC para bares y restaurantes. Rápidas, con alérgenos UE, avisos automáticos y sin cuotas mensuales.">
+  <style>
+    :root {
+      --bg-dark: #04072b;
+      --bg-card-dark: #0d1242;
+      --bg-light: #f8fafc;
+      --white: #ffffff;
+      --accent: #00ffe6;
+      --accent-blue: #0066ff;
+      --gradient: linear-gradient(90deg, #00ffe6 0%, #0066ff 100%);
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  /* Imagen de fondo fija con un ligero velo oscuro para asegurar la lectura */
+  background: linear-gradient(rgba(4, 7, 43, 0.55), rgba(4, 7, 43, 0.55)), 
+              url('fondo.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--white); /* Cambia el texto a blanco para que resalte sobre el fondo oscuro */
+  line-height: 1.6;
+}
+
+    a { text-decoration: none; color: inherit; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* NAV */
+header {
+  background: var(--bg-card-dark);
+  color: var(--white);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+
+    .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--white);
+}
+.brand span {
+  color: var(--white);
+}
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      object-fit: cover;
+    }
+
+    .nav-cta {
+      background: var(--gradient);
+      color: var(--bg-dark);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 0 18px rgba(0, 153, 255, 0.35);
+      transition: transform 0.15s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    .nav-cta:hover {
+      box-shadow: 0 0 24px rgba(0, 255, 230, 0.55);
+      filter: brightness(1.06);
+    }
+
+    /* HERO */
+   .hero {
+      background: transparent;
+      padding: 40px 0 24px;
+      text-align: center;
+    }
+    .hero-card {
+      background: var(--bg-card-dark);
+      color: var(--white);
+      border: 1px solid rgba(0, 102, 255, 0.25);
+      border-radius: 18px;
+      padding: 36px 24px;
+      box-shadow: 0 12px 30px rgba(4, 7, 43, 0.16);
+    }
+
+  .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.15;
+      max-width: 780px;
+      margin: 0 auto 18px;
+      font-weight: 800;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #cbd5e1;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* BOTONES */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.2s, filter 0.2s, border-color 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: var(--bg-dark);
+      box-shadow: 0 0 18px rgba(0, 153, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 24px rgba(0, 255, 230, 0.55);
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 20px 0 32px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 100%;
+      margin: 0 auto 20px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      margin-bottom: 0;
+      color: var(--white);
+    }
+
+    .section-head p { color: var(--muted); }
+
+    /* GRID BENEFICIOS */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+.card {
+  background: var(--bg-card-dark);
+  border: 1px solid rgba(0, 102, 255, 0.25);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 10px 24px rgba(4, 7, 43, 0.14);
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: 0 12px 28px rgba(0, 102, 255, 0.22);
+}
+
+    .card-icon {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+  .card h3 {
+  font-size: 1.08rem;
+  margin-bottom: 8px;
+  color: var(--white);
+}
+.card p {
+  font-size: 0.93rem;
+  color: #cbd5e1;
+}
+
+    /* PASOS */
+ .steps-bg {
+  background: transparent;
+  border: none;
+}
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--gradient);
+  color: var(--bg-dark);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+    /* CONTACTO */
+ .contact-box {
+      background: var(--bg-card-dark);
+      color: var(--white);
+      border: 1px solid rgba(0, 102, 255, 0.25);
+      border-radius: 18px;
+      padding: 36px 24px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+      box-shadow: 0 12px 30px rgba(4, 7, 43, 0.16);
+    }
+
+    .contact-box h2 {
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .contact-box p {
+      color: #cbd5e1;
+      max-width: 540px;
+      margin: 0 auto 28px;
+    }
+
+    .email-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .email-tag {
+      margin-top: 18px;
+      font-size: 0.9rem;
+      color: #94a3b8;
+    }
+
+    .email-tag strong { color: var(--accent); }
+
+    /* FOOTER */
+    footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+footer a {
+  color: var(--accent);
+  font-weight: 600;
+}
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="logo.png" alt="Logo MenuArte" class="brand-logo">
+        <span>MenuArte</span>
+      </a>
+      <a href="#contacto" class="nav-cta">Solicitar información</a>
+    </div>
+  </header>
+
+  <!-- PORTADA -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="badge">Cartas Digitales QR y NFC · Hostelería</div>
+        <h1>Tu carta en el móvil de tus clientes, rápida y sin cuotas mensuales</h1>
+        <p>Diseñamos la carta digital a medida de tu negocio con tus colores, platos, alérgenos y avisos diarios automáticos. Sin apps que descargar y lista para escanear.</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="https://demo.menuarte.es" target="_blank" rel="noopener">
+            📱 Ver Demo en Vivo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFICIOS -->
+  <section>
+    <div class="container">
+      <div class="section-head">
+        
+        <h2>Todo lo que tu local necesita</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="card-icon">⚡</span>
+          <h3>Carga instantánea</h3>
+          <p>Se abre en menos de un segundo desde cualquier móvil al escanear el código QR o acercar una etiqueta NFC. Sin PDFs pesados que obligan a hacer zoom.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🌾</span>
+          <h3>Alérgenos UE y buscador</h3>
+          <p>Tus clientes pueden filtrar platos y consultar los 14 alérgenos oficiales de forma clara, limpia y siempre actualizada.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📅</span>
+          <h3>Avisos automáticos por día</h3>
+          <p>¿Martes de cocido o jueves de paella? El banner superior cambia solo según el día de la semana sin que tengas que tocar nada.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">⭐</span>
+          <h3>Más reseñas en Google</h3>
+          <p>Incluimos un botón directo a tu ficha de Google para que los clientes satisfechos te dejen su valoración en dos toques.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">📲</span>
+          <h3>Reservas, horario y mapa</h3>
+          <p>Botón de reserva directa por WhatsApp o llamada, ubicación en Google Maps, horarios y enlaces a tus redes sociales.</p>
+        </div>
+        <div class="card">
+          <span class="card-icon">🎨</span>
+          <h3>100% con tu identidad</h3>
+          <p>Adaptamos la cabecera, los colores y el estilo a tu logo y a tu local, con dirección propia bajo <strong>tulocal.menuarte.es</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="steps-bg">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cómo funciona en 3 pasos</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <div class="step-num">1</div>
+          <h3>Nos envías tu carta</h3>
+          <p>Pásanos fotos de tu carta actual, tus menús y tu logo por correo electrónico.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">2</div>
+          <h3>La diseñamos a medida</h3>
+          <p>Configuramos tus colores, platos, alérgenos, horarios y enlaces de reserva o reseñas.</p>
+        </div>
+        <div class="card">
+          <div class="step-num">3</div>
+          <h3>Lista para tus mesas</h3>
+          <p>Te entregamos tu enlace personalizado y tu código QR listo para imprimir o grabar en tarjetas NFC.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="contact-box">
+        <h2>¿Quieres modernizar la carta de tu local?</h2>
+        <p>Escríbenos contándonos el nombre de tu bar o restaurante y te preparamos una propuesta sin compromiso.</p>
+        <div class="email-actions">
+          <a class="btn btn-primary" href="mailto:info@blaciocenter.com?subject=Informaci%C3%B3n%20Carta%20Digital%20MenuArte&body=Hola%2C%20me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20para%20la%20carta%20digital%20de%20mi%20local.">
+            ✉️ Enviar correo ahora
+          </a>
+        </div>
+        <div class="email-tag">Correo directo: <strong>info@blaciocenter.com</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container">
+      © <span id="anio"></span> <strong>MenuArte</strong> · Un proyecto de <a href="mailto:info@blaciocenter.com">Blacio Center</a>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("anio").textContent = new Date().getFullYear();
+
+  </script>
+</body>
+</html>
